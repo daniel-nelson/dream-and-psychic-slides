@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Psychic Framework</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+      font-family: 'Inconsolata', monospace;
+      background: #efeff6;
+      color: #1c1e21;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    #slide {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5vw;
+      position: relative;
+    }
+
+    /* ── Home ── */
+    .home {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(1.5rem, 3vh, 3rem);
+    }
+
+    .home-footer {
+      position: absolute;
+      bottom: 2rem;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 3vw;
+      font-size: clamp(0.75rem, 1.3vw, 1rem);
+      color: #888;
+    }
+
+    .home-footer a {
+      color: #888;
+      text-decoration: none;
+    }
+
+    .home-footer a:hover {
+      color: #f20c9c;
+    }
+
+    .psychic-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 0.8;
+    }
+
+    .pw {
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      font-weight: 400;
+      color: #f106ff;
+      -webkit-text-stroke: 0.03em #ff334c;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      text-shadow: #a3003d1f 0 0 30px;
+    }
+
+    .pw.t {
+      opacity: 0.2;
+    }
+
+    .pw.m {
+      opacity: 0.4;
+    }
+
+    .pw.b {
+      opacity: 1;
+      color: #f20c9c;
+    }
+
+    .tagline {
+      padding: clamp(1rem, 2vh, 1.75rem) clamp(1.5rem, 3vw, 3rem);
+      font-size: clamp(1rem, 2.2vw, 1.6rem);
+      font-weight: 400;
+      text-align: center;
+      color: #1c1e21;
+      max-width: 680px;
+    }
+
+    /* ── Authors ── */
+    .authors {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(1.5rem, 4vh, 3rem);
+      text-align: center;
+    }
+
+    .author-name {
+      font-size: clamp(1.8rem, 4vw, 3.5rem);
+      font-weight: 400;
+      color: #1c1e21;
+    }
+
+    .author-link {
+      display: block;
+      font-size: clamp(1rem, 2vw, 1.6rem);
+      color: #f20c9c;
+      text-decoration: none;
+    }
+
+    .author-link:hover {
+      text-decoration: underline;
+    }
+
+    .authors-site {
+      font-size: clamp(1.4rem, 3vw, 2.5rem);
+      font-weight: 400;
+      margin-top: clamp(0.5rem, 2vh, 1.5rem);
+    }
+
+    .authors-site a {
+      color: #f20c9c;
+      text-decoration: none;
+    }
+
+    .authors-site a:hover {
+      text-decoration: underline;
+    }
+
+    /* ── History ── */
+    .history {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(1.25rem, 3vh, 2.5rem);
+      max-width: 860px;
+      width: 100%;
+    }
+
+    .history-title {
+      font-size: clamp(2.5rem, 7vw, 6rem);
+      font-weight: 400;
+      color: #f20c9c;
+      -webkit-text-stroke: 0.03em #ff334c;
+      text-shadow: #a3003d1f 0 0 30px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .history-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6em;
+      font-size: clamp(0.95rem, 1.8vw, 1.35rem);
+      color: #1c1e21;
+      line-height: 1.5;
+      width: 100%;
+    }
+
+    .history-list li::before {
+      content: '• ';
+      color: #f20c9c;
+    }
+
+    .history-list .sub {
+      list-style: none;
+      padding-left: 1.5em;
+      margin-top: 0.3em;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25em;
+    }
+
+    .history-list .sub li::before {
+      content: '- ';
+      color: #f20c9c;
+    }
+
+    .history-list a {
+      color: #1c1e21;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ── Feature ── */
+    .feature {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(1.5rem, 4vh, 3.5rem);
+      max-width: 960px;
+      text-align: center;
+    }
+
+    .feature-title {
+      font-size: clamp(2.2rem, 6vw, 5.5rem);
+      font-weight: 400;
+      color: #f20c9c;
+      -webkit-text-stroke: 0.03em #ff334c;
+      text-shadow: #a3003d1f 0 0 30px;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    .feature-desc {
+      font-size: clamp(1.15rem, 2.6vw, 2rem);
+      font-weight: 400;
+      color: #1c1e21;
+      line-height: 1.55;
+      max-width: 800px;
+    }
+
+    /* ── Get started ── */
+    .getstarted {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(1.25rem, 3vh, 2.5rem);
+      max-width: 820px;
+      text-align: center;
+    }
+
+    .getstarted-title {
+      font-size: clamp(2.5rem, 7vw, 6rem);
+      font-weight: 400;
+      color: #f20c9c;
+      -webkit-text-stroke: 0.03em #ff334c;
+      text-shadow: #a3003d1f 0 0 30px;
+      text-transform: uppercase;
+    }
+
+    .getstarted-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: clamp(1rem, 2.2vw, 1.5rem);
+    }
+
+    .getstarted-links a {
+      color: #1c1e21;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .getstarted-links a:hover {
+      color: #f20c9c;
+    }
+
+    .or-label {
+      font-size: clamp(0.9rem, 1.8vw, 1.25rem);
+      color: #666;
+    }
+
+    .code-box {
+      background: #e5f8f9;
+      padding: clamp(0.75rem, 2vh, 1.25rem) clamp(1.5rem, 3vw, 2.5rem);
+      font-family: 'Inconsolata', monospace;
+      font-size: clamp(1rem, 2.2vw, 1.5rem);
+      font-weight: 700;
+      color: #1c1e21;
+      user-select: text;
+    }
+
+    .bluesky-note {
+      font-size: clamp(0.85rem, 1.5vw, 1.05rem);
+      color: #888;
+      max-width: 580px;
+      line-height: 1.6;
+    }
+
+    /* ── HUD ── */
+    .hud {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 2rem;
+      font-size: 0.8rem;
+      color: #bbb;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="slide"></div>
+  <div class="hud">
+    <span id="counter"></span>
+    <span id="hint"></span>
+  </div>
+
+  <script>
+    const SLIDES = [
+      { id: 'home', type: 'home' },
+      { id: 'authors', type: 'authors' },
+      {
+        id: 'opinionated',
+        type: 'feature',
+        title: 'Opinionated',
+        desc: 'many conventions are decided by the framework, so they don’t need to be re-deliberated each new application and they are familiar between applications'
+      },
+      {
+        id: 'batteries',
+        type: 'feature',
+        title: 'Batteries included',
+        desc: 'everything most apps need, but built on standard technologies, like Koa and Kysely, so you can enhance it when you need to'
+      },
+      {
+        id: 'dream-orm',
+        type: 'feature',
+        title: 'Dream ORM',
+        desc: 'a robust active\u2011record ORM with expressive associations (has\u2011many\u2011through, polymorphic), STI, magical types, and common patterns like soft\u2011delete and sortable'
+      },
+      {
+        id: 'openapi',
+        type: 'feature',
+        title: 'OpenAPI',
+        desc: 'automatically maintained from implementation; the OpenAPI also powers fast\u2011json\u2011stringify and automatically generates front end APIs and their types'
+      },
+      {
+        id: 'tests',
+        type: 'feature',
+        title: 'First class tests',
+        desc: 'HTTP request/response bodies fully typed in controller specs; headless browser E2E feature specs; built on Vitest (same API as Jest)'
+      },
+      {
+        id: 'generators',
+        type: 'feature',
+        title: 'Powerful generators',
+        desc: 'create production\u2011ready code deterministically, saving time and tokens and establishing best practice patterns in the codebase immediately'
+      },
+      {
+        id: 'agents',
+        type: 'feature',
+        title: 'Agents write great psychic applications',
+        desc: 'the psychic\u2011skill teaches agents idiomatic Dream and Psychic patterns, including emphasis on using generators'
+      },
+      {
+        id: 'future',
+        type: 'feature',
+        title: 'Future-proof',
+        desc: 'ESM and stage 3 decorators'
+      },
+      { id: 'history', type: 'history' },
+      { id: 'get-started', type: 'get-started' }
+    ]
+
+    function currentIdx() {
+      const hash = window.location.hash.slice(1)
+      const idx = SLIDES.findIndex(s => s.id === hash)
+      return idx === -1 ? 0 : idx
+    }
+
+    function render(idx) {
+      const s = SLIDES[idx]
+      const el = document.getElementById('slide')
+
+      document.getElementById('counter').textContent = `${idx + 1} / ${SLIDES.length}`
+      document.getElementById('hint').textContent = idx < SLIDES.length - 1 ? 'SPACE →' : ''
+
+      if (s.type === 'home') {
+        el.innerHTML = `
+        <div class="home">
+          <div class="psychic-stack">
+            <span class="pw t">PSYCHIC</span>
+            <span class="pw m">PSYCHIC</span>
+            <span class="pw b">PSYCHIC</span>
+          </div>
+          <div class="tagline">a batteries included typescript web framework</div>
+          <div class="home-footer">
+            <span>Daniel Nelson &nbsp;<a href="https://www.linkedin.com/in/danielwolcottnelson/" target="_blank">&lt;linkedin.com/in/danielwolcottnelson&gt;</a></span>
+            <a href="https://psychicframework.com/" target="_blank">psychicframework.com</a>
+            <span>sponsored by RVOHealth</span>
+          </div>
+        </div>`
+      } else if (s.type === 'authors') {
+        el.innerHTML = `
+        <div class="authors">
+          <div>
+            <div class="author-name">Fred Garbutt</div>
+            <a class="author-link" href="https://github.com/avocadojesus" target="_blank">github.com/avocadojesus</a>
+          </div>
+          <div>
+            <div class="author-name">Daniel Nelson</div>
+            <a class="author-link" href="https://github.com/daniel-nelson" target="_blank">github.com/daniel-nelson</a>
+          </div>
+          <div class="author-name" style="font-size: clamp(1.2rem, 2.5vw, 2rem); color: #888;">sponsored by RVOHealth</div>
+        </div>`
+      } else if (s.type === 'history') {
+        el.innerHTML = `
+        <div class="history">
+          <div class="history-title">History</div>
+          <ul class="history-list">
+            <li>Sponsored by RVOHealth</li>
+            <li>Started March 2023</li>
+            <li>First production application deployed December 2023 (currently at least 4 production applications, all have been updated to the current major versions)</li>
+            <li>Psychic ecosystem (<a href="https://www.npmjs.com/settings/rvoh/packages" target="_blank">npmjs.com/settings/rvoh/packages</a>):
+              <ul class="sub">
+                <li>dream: v2</li>
+                <li>psychic: v3</li>
+                <li>psychic-workers: v2</li>
+                <li>psychic-websockets: v3</li>
+                <li>create-psychic: v3</li>
+                <li>dream-spec-helpers: v2</li>
+                <li>psychic-spec-helpers: v3</li>
+                <li>dream-plugin-json-snapshot: v2</li>
+              </ul>
+            </li>
+          </ul>
+        </div>`
+      } else if (s.type === 'feature') {
+        el.innerHTML = `
+        <div class="feature">
+          <div class="feature-title">${s.title}</div>
+          <div class="feature-desc">${s.desc}</div>
+        </div>`
+      } else if (s.type === 'get-started') {
+        el.innerHTML = `
+        <div class="getstarted">
+          <div class="getstarted-title">Get started</div>
+          <div class="getstarted-links">
+            <div>Guides: <a href="https://psychicframework.com" target="_blank">psychicframework.com</a></div>
+            <div>Demo app: <a href="https://github.com/daniel-nelson/bearbnb" target="_blank">github.com/daniel-nelson/bearbnb</a></div>
+          </div>
+          <div class="or-label">Or jump right in:</div>
+          <div class="code-box">npx @rvoh/create-psychic your-app</div>
+          <div class="bluesky-note">
+            We've been busy building, not promoting, so
+            <strong>psychic\u2011framework.bsky.social</strong> is empty,
+            but please follow and we'll start posting.
+          </div>
+        </div>`
+      }
+    }
+
+    function goTo(idx) {
+      if (idx < 0 || idx >= SLIDES.length) return
+      window.history.pushState(null, '', '#' + SLIDES[idx].id)
+      render(idx)
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.code === 'Space' || e.code === 'ArrowRight') {
+        e.preventDefault()
+        goTo(currentIdx() + 1)
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault()
+        goTo(currentIdx() - 1)
+      }
+    })
+
+    window.addEventListener('popstate', () => render(currentIdx()))
+
+    render(currentIdx());
+  </script>
+</body>
+
+</html>
